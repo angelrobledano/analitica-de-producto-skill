@@ -1,117 +1,126 @@
-# Skill de Analítica de Producto
+# Product Analytics Skill
 
-Una skill para agentes de IA que audita tu analítica de producto: tracking plans, eventos, funnels, retención, North Star, dashboards, experimentos y definiciones de métricas. Cada hallazgo sale priorizado por impacto y con un arreglo concreto.
+**English** · [Español](./README.es.md)
 
-Sigue el estándar abierto [Agent Skills](https://agentskills.io) (`SKILL.md`), así que funciona en Claude, Claude Code, Codex, Antigravity, Cursor, Gemini CLI, GitHub Copilot y cualquier herramienta compatible.
+An AI agent skill that audits your product analytics: tracking plans, events, funnels, retention, North Star, dashboards, experiments and metric definitions. Every finding comes prioritized by impact and with a concrete fix.
 
-Creada por [Ángel Robledano](https://angelrobledano.com). Te cuento cómo nació y cómo usarla en [este artículo](https://angelrobledano.com).
+It follows the open [Agent Skills](https://agentskills.io) standard (`SKILL.md`), so it works in Claude, Claude Code, Codex, Antigravity, Cursor, Gemini CLI, GitHub Copilot and any compatible tool.
 
-## Comandos
+Two versions, same content:
 
-| Comando | Qué hace |
+| Folder | Language | Commands |
+|---|---|---|
+| `skills/product-analytics/` | English | `/tracking` `/plan` `/funnel` `/retention` `/northstar` `/dashboard` `/experiment` `/metric` |
+| `skills/analitica-de-producto/` | Spanish | `/tracking` `/plan` `/funnel` `/retencion` `/northstar` `/dashboard` `/experimento` `/metrica` |
+
+Install the one that matches the language you work in. Created by [Ángel Robledano](https://angelrobledano.com).
+
+## Commands
+
+| Command | What it does |
 |---|---|
-| `/tracking` | Audita tu instrumentación: naming, duplicados, propiedades, identidad, eventos huérfanos |
-| `/plan` | Diseña un tracking plan desde cero a partir de las preguntas de negocio |
-| `/funnel` | Diagnostica dónde y por qué cae la conversión |
-| `/retencion` | Analiza curvas de retención, cohortes y momento aha |
-| `/northstar` | Define o revisa tu North Star y su árbol de inputs |
-| `/dashboard` | Revisa si un dashboard sirve para decidir algo |
-| `/experimento` | Valida un A/B test y recomienda lanzar, descartar o seguir |
-| `/metrica` | Revisa la definición de una métrica (y su SQL si lo hay) |
+| `/tracking` | Audits your instrumentation: naming, duplicates, properties, identity, orphan events |
+| `/plan` | Designs a tracking plan from scratch, starting from business questions |
+| `/funnel` | Diagnoses where and why conversion drops |
+| `/retention` | Analyzes retention curves, cohorts and the aha moment |
+| `/northstar` | Defines or reviews your North Star and its input tree |
+| `/dashboard` | Checks whether a dashboard actually helps you decide something |
+| `/experiment` | Validates an A/B test and recommends ship, discard or keep running |
+| `/metric` | Reviews a metric definition (and its SQL, if any) |
 
-También entiende lenguaje natural: "¿por qué cae la conversión entre el paso 2 y el 3?" o "¿puedo parar ya este test?".
+It also understands natural language: "why does conversion drop between step 2 and step 3?" or "can I stop this test now?".
 
-Fuera de Claude, los comandos no se registran como comandos nativos. No pasa nada: escríbelos en el chat con la skill activa y el agente los entiende, porque están definidos en las instrucciones.
+Outside Claude, the commands are not registered as native slash commands. That's fine: type them in the chat with the skill active and the agent understands them, because they are defined in the instructions.
 
-## Instalación
+## Installation
 
-En todos los casos lo que se instala es la carpeta `skills/analitica-de-producto/` (con el `SKILL.md` dentro). Descárgala clonando el repo:
+In every case you install the skill folder (with its `SKILL.md` inside). Clone the repo first:
 
 ```bash
 git clone https://github.com/angelrobledano/analitica-de-producto-skill.git
 cd analitica-de-producto-skill
 ```
 
-### Claude (app web y escritorio)
+The examples below use the English version. For the Spanish one, swap `product-analytics` for `analitica-de-producto`.
 
-1. Descarga [`analitica-de-producto.skill`](./analitica-de-producto.skill).
-2. En Claude, abre Ajustes y busca el apartado de skills.
-3. Sube el archivo y actívala.
+### Claude (web and desktop app)
+
+1. Download [`product-analytics.skill`](./product-analytics.skill) (Spanish: [`analitica-de-producto.skill`](./analitica-de-producto.skill)).
+2. In Claude, open Settings and find the skills section.
+3. Upload the file and enable it.
 
 ### Claude Code
 
 ```bash
-# Para todos tus proyectos
-cp -r skills/analitica-de-producto ~/.claude/skills/
-# Solo para un proyecto
-cp -r skills/analitica-de-producto .claude/skills/
+# All your projects
+cp -r skills/product-analytics ~/.claude/skills/
+# One project only
+cp -r skills/product-analytics .claude/skills/
 ```
 
-### OpenAI Codex (CLI, IDE y app)
+### OpenAI Codex (CLI, IDE and app)
 
 ```bash
-# Para todos tus proyectos
-cp -r skills/analitica-de-producto ~/.agents/skills/
-# Solo para un proyecto
-cp -r skills/analitica-de-producto .agents/skills/
+# All your projects
+cp -r skills/product-analytics ~/.agents/skills/
+# One project only
+cp -r skills/product-analytics .agents/skills/
 ```
 
-Invócala con `$analitica-de-producto` o con `/skills`, o deja que Codex la elija sola.
+Invoke it with `$product-analytics` or `/skills`, or let Codex pick it on its own.
 
 ### Google Antigravity
 
 ```bash
-# Para todos tus proyectos
-cp -r skills/analitica-de-producto ~/.gemini/antigravity/skills/
-# Solo para un proyecto
-cp -r skills/analitica-de-producto .agents/skills/
+# All your projects
+cp -r skills/product-analytics ~/.gemini/antigravity/skills/
+# One project only
+cp -r skills/product-analytics .agents/skills/
 ```
 
-Invócala con `/analitica-de-producto`.
+Invoke it with `/product-analytics`.
 
 ### Gemini CLI
 
 ```bash
-cp -r skills/analitica-de-producto ~/.gemini/skills/
-# o en el proyecto: .gemini/skills/
+cp -r skills/product-analytics ~/.gemini/skills/
+# or in the project: .gemini/skills/
 ```
 
 ### Cursor
 
 ```bash
-cp -r skills/analitica-de-producto ~/.cursor/skills/
-# o en el proyecto: .cursor/skills/
+cp -r skills/product-analytics ~/.cursor/skills/
+# or in the project: .cursor/skills/
 ```
 
-Cursor también lee `~/.claude/skills/`, así que si ya la tienes en Claude Code no hace falta copiarla otra vez.
+Cursor also reads `~/.claude/skills/`, so if you already have it in Claude Code you don't need to copy it again.
 
-### GitHub Copilot (CLI, coding agent y VS Code en modo agente)
+### GitHub Copilot (CLI, coding agent and VS Code agent mode)
 
 ```bash
-cp -r skills/analitica-de-producto ~/.copilot/skills/
-# o en el proyecto: .github/skills/
+cp -r skills/product-analytics ~/.copilot/skills/
+# or in the project: .github/skills/
 ```
 
-### Con el instalador `skills` (cualquier herramienta)
-
-Si usas el CLI abierto de skills, puedes instalarla para tu herramienta con:
+### With the `skills` installer (any tool)
 
 ```bash
 npx skills add angelrobledano/analitica-de-producto-skill
 ```
 
-> Las rutas cambian de vez en cuando. Si tu herramienta no la detecta, revisa su documentación de skills y reinicia el agente.
+> Paths change from time to time. If your tool doesn't detect the skill, check its skills documentation and restart the agent.
 
-## Qué necesita para trabajar
+## What it needs to work
 
-No mira tu producto desde fuera. Pásale lo que tengas: una exportación de eventos (CSV), capturas de dashboards, tu tracking plan, una query SQL o los resultados de un experimento. Si le falta algo, te lo pide.
+It doesn't look at your product from the outside. Give it what you have: an event export (CSV), dashboard screenshots, your tracking plan, a SQL query or experiment results. If something is missing, it will ask.
 
-Antes de compartir datos de tu empresa, comprueba qué puedes enviar y anonimiza los IDs de usuario y de cuenta si tienes dudas.
+Before sharing company data, check what you're allowed to send, and anonymize user and account IDs if in doubt.
 
-## Contribuir
+## Contributing
 
-¿Echas en falta una auditoría o un check? Abre un issue o un pull request. La iré mejorando con lo que me contéis.
+Missing an audit or a check? Open an issue or a pull request. I'll keep improving it with your feedback.
 
-## Licencia
+## License
 
 [MIT](./LICENSE)

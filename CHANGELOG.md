@@ -2,7 +2,8 @@
 
 ## 1.0.0
 
-- Primera versión pública.
-- Ocho comandos de auditoría.
-- Auditorías adicionales bajo petición.
-- Compatibilidad con herramientas que implementan Agent Skills.
+- First public release.
+- Eight audit commands.
+- Additional audits on request.
+- Compatible with tools that implement Agent Skills.
+- English (`product-analytics`) and Spanish (`analitica-de-producto`) versions.
