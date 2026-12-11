@@ -6,6 +6,8 @@ Una skill para agentes de IA que audita tu analítica de producto: tracking plan
 
 Sigue el estándar abierto [Agent Skills](https://agentskills.io) (`SKILL.md`), así que funciona en Claude, Claude Code, Codex, Antigravity, Cursor, Gemini CLI, GitHub Copilot y cualquier herramienta compatible.
 
+Hay también una versión en inglés de la skill en `skills/product-analytics/` (ver [README en inglés](./README.en.md)).
+
 Creada por [Ángel Robledano](https://angelrobledano.com). Te cuento cómo nació y cómo usarla en [este artículo](https://angelrobledano.com).
 
 ## Comandos
